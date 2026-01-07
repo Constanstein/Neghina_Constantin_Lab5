@@ -1,0 +1,38 @@
+﻿@model Neghina_Constantin_Lab5.Models.RiskPredictionViewModel
+
+@{
+    ViewData["Title"] = "Predicție Risc";
+}
+
+<div class="container mt-5">
+    <h2>Evaluare Risc Inspecție Restaurant</h2>
+    <hr />
+
+    <div class="row">
+        <div class="col-md-6">
+            <form asp-action="Index" method="post">
+
+                <div class="form-group mb-3">
+                    <label class="control-label">Tipul Inspecției</label>
+                    <input asp-for="InspectionType" class="form-control" placeholder="ex: Routine - Unscheduled" />
+                </div>
+
+                <div class="form-group mb-3">
+                    <label class="control-label">Descrierea Încălcării</label>
+                    <input asp-for="ViolationDescription" class="form-control" placeholder="ex: Inadequately cleaned surfaces" />
+                </div>
+
+                <div class="form-group">
+                    <button type="submit" class="btn btn-primary">Calculează Riscul</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    @if (!string.IsNullOrEmpty(Model.PredictedRisk))
+    {
+        <div class="alert alert-success mt-4">
+            <h4>Rezultat Predicție: <strong>@Model.PredictedRisk</strong></h4>
+        </div>
+    }
+</div>
